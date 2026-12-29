@@ -1,19 +1,21 @@
 # Chain of Responsibility
 
-[[Roadmap]] · Lektion 17 von 23 · Verhaltensmuster
+[[Übersicht]] · Verhaltensmuster
 
 > [!abstract] Anfragen gezielt weiterreichen
 > Jede Station bearbeitet die Anfrage, reicht sie weiter oder beendet die Kette.
 
-## Welche Station übernimmt eine Anfrage?
+## Ausgangsproblem und Lösung
 
 Der Support erhält einfache und schwierige Tickets. Eine große Methode prüft zunächst Standardfragen, dann technische Fälle und schließlich Eskalationen. Jede neue Zuständigkeit verändert diesen zentralen Block.
 
-Baue eine geordnete Kette aus einzelnen Bearbeitern. Jeder beantwortet dieselbe Frage. „Kann ich diesen Fall übernehmen?“ Hier beendet die erste Zusage die Suche. Eine Schleife übernimmt die Weiterleitung.
+Die einzelnen Bearbeiter bilden eine geordnete Kette. Jeder prüft seine Zuständigkeit. Hier beendet die erste Zusage die Suche. Eine Schleife übernimmt die Weiterleitung.
 
-## Zum Ausprobieren
+## Reihenfolge und Abbruchbedingungen
 
-Welche Ausgabe erwartest du?
+Eine Kette eignet sich, wenn mehrere unabhängige Stellen infrage kommen und sich ihre Reihenfolge ändern kann. Zwei Varianten sind verbreitet. Entweder übernimmt die erste passende Station die Anfrage, oder alle Stationen prüfen sie bis zum ersten Fehler.
+
+## Beispiel in C#
 
 ```csharp
 IHandler[] chain = [new Support("Basis", 1), new Support("Profi", 3)];
@@ -35,28 +37,29 @@ class Support(string name, int limit) : IHandler
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `Profi`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Das Ticket hat Stufe 2. Basis akzeptiert höchstens 1 und gibt false zurück.
 2. Die Schleife fragt Profi. Dort liegt 2 innerhalb des Limits 3, deshalb erscheint Profi.
 3. Das zurückgegebene true führt zum Verlassen des Programms. Die Eskalation wird übersprungen.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
+
+### Freigaben
+
+Eine Teamleitung darf bis 500 Euro freigeben, die Bereichsleitung bis 5.000 Euro. Eine Rechnung über 800 Euro gelangt zur zweiten Stelle. Oberhalb beider Grenzen muss ein eindeutiger Eskalationsweg bestehen.
+
+### Formularprüfung
+
+Zuerst werden Pflichtfelder geprüft, danach das Format und zuletzt die Verfügbarkeit des Namens. Ein leeres Feld beendet die Kette vor der Datenbankabfrage. Für eine vollständige Fehlerliste wäre ein anderer Abbruchmodus nötig.
+
+## Grenzen und Besonderheiten
 
 Die Reihenfolge bestimmt, wer zuerst entscheiden darf. Bei einer Prüfkette laufen dagegen oft alle Schritte bis zum ersten Fehler.
-
-## Mini-Aufgabe
-
-Welche Ausgabe hat Stufe 4? Was passiert bei Stufe 1, wenn Profi zuerst kommt?
-
-> [!success]- Lösung vergleichen
-> Stufe 4 erreicht die Eskalation. Bei umgekehrter Reihenfolge übernimmt Profi auch Stufe 1. Deshalb ist die Reihenfolge Teil der Entscheidungsregel.
 
 ---
 
 **Verwandt** · [[Command]] · [[Decorator]]
-
-[[Mediator|← Mediator]] · [[Roadmap|Lernpfad]] · [[Composite|Composite →]]

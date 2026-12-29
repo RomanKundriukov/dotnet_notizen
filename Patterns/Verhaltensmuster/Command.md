@@ -1,19 +1,21 @@
 # Command
 
-[[Roadmap]] · Lektion 13 von 23 · Verhaltensmuster
+[[Übersicht]] · Verhaltensmuster
 
 > [!abstract] Aktionen als Objekte speichern
 > Ein Command bündelt eine Aktion mit dem Empfänger und den nötigen Parametern. Der Auslöser muss die Details nicht kennen.
 
-## Wie kann ein Knopf einen Auftrag für später speichern?
+## Ausgangsproblem und Lösung
 
 Eine Fernbedienung soll heute den Fernseher und morgen das Licht bedienen. Kennt jede Taste alle Geräte, braucht sie für jede neue Aktion eine weitere Fallunterscheidung.
 
 Ein Befehl verpackt die Aktion zusammen mit ihrem Empfänger. Eine Taste oder Warteschlange kann dieses Objekt aufbewahren. Sie muss nur wissen, wie man es später ausführt.
 
-## Zum Ausprobieren
+## Aufträge speichern und ausführen
 
-Welche Ausgabe erwartest du?
+Command ist hilfreich, wenn der Zeitpunkt, die Reihenfolge oder die Herkunft einer Aktion eine Rolle spielt. Der Befehl hält alle Daten fest, die später zur Ausführung benötigt werden. Dadurch kann derselbe Auslöser ganz verschiedene Aktionen anstoßen.
+
+## Beispiel in C#
 
 ```csharp
 var queue = new Queue<ICommand>();
@@ -29,30 +31,31 @@ class TurnOn(Tv tv) : ICommand
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `Vorgemerkt`
 >
 > `TV an`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. TurnOn merkt sich den Fernseher. Das Erzeugen des Befehls schaltet ihn noch nicht ein.
 2. Die Warteschlange speichert den Auftrag bis zur Entnahme.
 3. Erst Execute ruft On am gespeicherten Empfänger auf. Erstellung und Ausführung können zeitlich weit auseinanderliegen.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
 
-Für Undo brauchst du eine zuverlässige Gegenoperation oder den vorherigen Zustand. Für einen einfachen Rückruf genügt oft Action.
+### Texteditor
 
-## Mini-Aufgabe
+Menü und Tastenkürzel erzeugen denselben Löschbefehl. Für eine Rücknahme speichert er Position und gelöschten Text. Ein einfacher Aufruf von Einfügen ohne diese Daten würde den alten Zustand nicht zuverlässig herstellen.
 
-Ist Ausschalten immer die richtige Rücknahme von Einschalten?
+### Druckwarteschlange
 
-> [!success]- Lösung vergleichen
-> War der Fernseher bereits an, wäre Ausschalten falsch. Für echtes Undo muss der Befehl den vorherigen Zustand kennen oder einen Schnappschuss aufbewahren.
+Ein Auftrag enthält Dokumentversion, Drucker und Kopienzahl. Der Druckdienst kann ihn später abarbeiten. Ein Verweis auf eine veränderliche Datei könnte versehentlich eine inzwischen bearbeitete Version drucken.
+
+## Grenzen und Besonderheiten
+
+Eine Rücknahme erfordert eine zuverlässige Gegenoperation oder den vorherigen Zustand. Für einen einfachen Rückruf genügt oft Action.
 
 ---
 
 **Verwandt** · [[Memento]] · [[Strategy]]
-
-[[Singleton|← Singleton]] · [[Roadmap|Lernpfad]] · [[Memento|Memento →]]

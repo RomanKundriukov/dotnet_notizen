@@ -1,19 +1,21 @@
 # Builder
 
-[[Roadmap]] · Lektion 8 von 23 · Erzeugungsmuster
+[[Übersicht]] · Erzeugungsmuster
 
 > [!abstract] Komplexe Objekte schrittweise aufbauen
 > Ein Builder sammelt die Bausteine eines Objekts. Erst `Build()` liefert das fertige Ergebnis.
 
-## Wie entsteht ein gültiges Brot aus mehreren Schritten?
+## Ausgangsproblem und Lösung
 
 Ein Aufruf wie Bread(500, 320, true, false) verrät wenig über die Zutaten. Bei optionalen Angaben und Regeln zwischen den Werten kann leicht ein ungültiges Brot entstehen.
 
 Der Builder ist ein vorläufiger Arbeitsbereich. Er sammelt die Zutaten und prüft sie gemeinsam, bevor er ein fertiges Objekt liefert. Das Brot selbst muss dadurch nie einen halbfertigen Zustand zeigen.
 
-## Zum Ausprobieren
+## Schrittweiser Aufbau mit gemeinsamen Regeln
 
-Welche Ausgabe erwartest du?
+Ein Builder hilft, wenn Werte aus mehreren Quellen eintreffen oder voneinander abhängen. Er trennt den veränderlichen Zwischenstand vom fertigen Ergebnis. Dadurch gibt es einen eindeutigen Zeitpunkt für die abschließende Prüfung.
+
+## Beispiel in C#
 
 ```csharp
 var builder = new BreadBuilder();
@@ -37,28 +39,29 @@ class BreadBuilder
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `820`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Die beiden Add-Methoden sammeln Grammangaben. Bis hierhin existiert nur der Builder.
 2. Build prüft beide Mengen und erzeugt aus den Zahlen ein neues Bread.
 3. Das Brot enthält 500 und 320 Gramm. Weitere Änderungen am Builder ändern dieses Brot nicht.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
+
+### Suchanfrage
+
+Filter, Sortierung und Seitenzahl stammen aus verschiedenen Eingabefeldern. Beim Erstellen prüft der Builder, ob die Seitengröße positiv ist und ob die Sortierspalte zulässig ist.
+
+### Reiseangebot
+
+Flug, Unterkunft und Transfer werden getrennt ausgewählt. Erst beim Abschluss lässt sich prüfen, ob der Transfer in den Reisezeitraum fällt. Ein gespeicherter Standardablauf kann häufige Kombinationen wiederverwenden.
+
+## Grenzen und Besonderheiten
 
 Bei wenigen klaren Parametern reicht meist ein Konstruktor. Hier sind die zwei Zutaten absichtlich einfach gehalten. Weil der Record öffentlich erzeugt werden kann, gilt die Prüfung nur für den Weg über den Builder.
-
-## Mini-Aufgabe
-
-Was passiert, wenn du AddWater auslässt? Wie könntest du dasselbe Rezept häufiger verwenden?
-
-> [!success]- Lösung vergleichen
-> Build wirft eine Ausnahme. Für ein häufiges Rezept kann eine eigene Methode die Schritte in der richtigen Reihenfolge aufrufen. Diese koordinierende Rolle heißt Director.
 
 ---
 
 **Verwandt** · [[Fluent Builder]] · [[Abstract Factory]]
-
-[[Facade|← Facade]] · [[Roadmap|Lernpfad]] · [[Factory Method|Factory Method →]]

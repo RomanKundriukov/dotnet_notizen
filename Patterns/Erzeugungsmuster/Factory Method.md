@@ -1,19 +1,21 @@
 # Factory Method
 
-[[Roadmap]] · Lektion 9 von 23 · Erzeugungsmuster
+[[Übersicht]] · Erzeugungsmuster
 
 > [!abstract] Die Produktwahl einer Unterklasse überlassen
 > Die Basisklasse legt den Ablauf fest. Eine überschreibbare Methode entscheidet, welches konkrete Produkt er verwendet.
 
-## Wer kennt die konkrete Dokumentklasse?
+## Ausgangsproblem und Lösung
 
 Ein Export soll immer erst ein Dokument erzeugen und es dann speichern. Wenn die Basisklasse direkt new Pdf() aufruft, muss sie auch jedes neue Format kennen.
 
-Die Basisklasse behält den Ablauf. Sie stellt der Unterklasse eine präzise Frage über eine überschreibbare Methode. „Welches Objekt soll ich für diesen Durchlauf benutzen?“ Die Antwort muss lediglich den vereinbarten Vertrag erfüllen.
+Die Basisklasse legt den Ablauf fest und ruft zur Erzeugung eine überschreibbare Methode auf. Die Unterklasse entscheidet, welches konkrete Objekt sie zurückgibt. Der gemeinsame Vertrag garantiert, dass die Basisklasse es im nächsten Schritt verwenden kann.
 
-## Zum Ausprobieren
+## Produkttyp als Erweiterungspunkt
 
-Welche Ausgabe erwartest du?
+Ein Framework kann beim Start noch nicht wissen, welche konkreten Klassen ein später installiertes Modul bereitstellt. Eine Factory Method lässt das Modul über die Erzeugung entscheiden, während das Framework die Nutzung des Produkts kontrolliert.
+
+## Beispiel in C#
 
 ```csharp
 new PdfExporter().Export();
@@ -34,28 +36,29 @@ class PdfExporter : Exporter
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `PDF gespeichert`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Export läuft in der Basisklasse. Für den ersten Teil des Ausdrucks ruft sie CreateDocument auf.
 2. Weil das Objekt ein PdfExporter ist, wird dessen Implementierung ausgeführt. Sie erzeugt ein Pdf.
 3. Die Basisklasse ruft über IDocument die Methode Save auf. Sie kennt das konkrete Format dabei nicht.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
+
+### Dateiimport
+
+Der Importablauf öffnet eine Quelle, liest Datensätze und protokolliert Fehler. Ein CSV-Import erzeugt einen CSV-Parser, ein JSON-Import einen JSON-Parser. Fehlerbehandlung und Protokollierung bleiben zentral.
+
+### Dialogfenster
+
+Eine Basisklasse richtet die Schaltfläche ein und registriert einen Klickhandler. Die jeweilige Plattformklasse erzeugt das passende Steuerelement. Für ein bereits verfügbares Steuerelement reicht oft die direkte Übergabe.
+
+## Grenzen und Besonderheiten
 
 Eine statische Methode mit switch ist eine einfache Fabrik. Hier ist das Überschreiben der Erzeugungsmethode entscheidend.
-
-## Mini-Aufgabe
-
-Wie ergänzt du CSV, ohne Export zu bearbeiten?
-
-> [!success]- Lösung vergleichen
-> Schreibe Csv mit IDocument und CsvExporter mit einer passenden CreateDocument-Methode. Wenn der Aufrufer das Dokument schon besitzt, kannst du es oft direkt übergeben und die Unterklasse sparen.
 
 ---
 
 **Verwandt** · [[Abstract Factory]] · [[Template Metdod|Template Method]]
-
-[[Builder|← Builder]] · [[Roadmap|Lernpfad]] · [[Abstract Factory|Abstract Factory →]]

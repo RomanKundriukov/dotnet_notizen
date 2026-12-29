@@ -1,19 +1,21 @@
 # Iterator
 
-[[Roadmap]] · Lektion 19 von 23 · Verhaltensmuster
+[[Übersicht]] · Verhaltensmuster
 
 > [!abstract] Sammlungen schrittweise durchlaufen
 > Ein Iterator kapselt die aktuelle Position. Aufrufer können Elemente lesen, ohne die interne Datenstruktur zu kennen.
 
-## Wie erhältst du das nächste passende Buch?
+## Ausgangsproblem und Lösung
 
 Wer direkt auf die interne Bücherliste zugreift, muss wissen, wie sie gespeichert ist und wie man ausgeliehene Bücher überspringt. Mehrere Aufrufer würden denselben Filter wiederholen.
 
 Ein Iterator merkt sich seine Position zwischen zwei Zugriffen. In C# kann der Compiler diesen Mechanismus aus yield return erzeugen. Der Aufrufer fragt nur nach dem nächsten Element und darf jederzeit abbrechen.
 
-## Zum Ausprobieren
+## Durchlauf ohne Kenntnis der Speicherung
 
-Welche Ausgabe erwartest du?
+Ein Iterator eignet sich für große oder schrittweise verfügbare Datenmengen. In C# beschreibt `IEnumerable<T>` eine durchlaufbare Folge. Der zugehörige `IEnumerator<T>` verwaltet die Position eines konkreten Durchlaufs. Verschiedene Durchläufe können dadurch eigene Positionen besitzen.
+
+## Beispiel in C#
 
 ```csharp
 var library = new Library();
@@ -38,7 +40,7 @@ class Library
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `Suche`
 >
 > `Prüfe A`
@@ -47,25 +49,26 @@ class Library
 >
 > `B`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Available liefert zunächst eine durchlaufbare Folge. Der Methodenrumpf beginnt erst, wenn foreach das erste Element anfordert.
 2. A gilt im Beispiel als ausgeliehen. B ist verfügbar. Bei yield return pausiert der Iterator und übergibt B.
 3. Der Aufrufer bricht ab. Deshalb wird C nicht einmal geprüft. Diese verzögerte Auswertung spart hier Arbeit.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
 
-Die Abfrage läuft beim Durchlaufen. Für einen festen Stand der enthaltenen Elemente materialisierst du das Ergebnis mit ToList().
+### Protokolldatei
 
-## Mini-Aufgabe
+Eine Folge liefert Zeilen nacheinander. Die Suche endet beim ersten Fehler, ohne den gesamten Inhalt als Liste aufzubauen. Der Vorteil entfällt, wenn die Datenquelle zuvor bereits vollständig eingelesen wurde.
 
-Entferne break. Welche zwei Zeilen kommen hinzu?
+### Seitennavigation
 
-> [!success]- Lösung vergleichen
-> Prüfe C und danach C. Beim nächsten Abruf setzt der Iterator hinter dem letzten yield return fort.
+Ein Dienst liefert jeweils 100 Einträge. Ein Iterator kann die nächste Seite erst bei Bedarf laden. Ein zweiter Durchlauf kann neue Anfragen auslösen und inzwischen geänderte Daten sehen.
+
+## Grenzen und Besonderheiten
+
+Jeder neue Durchlauf kann die Abfrage erneut ausführen. `ToList()` hält die aktuell gelieferten Elemente in einer Liste fest. Veränderliche Objekte darin bleiben über Referenzen erreichbar.
 
 ---
 
 **Verwandt** · [[Composite]] · [[Visitor]]
-
-[[Composite|← Composite]] · [[Roadmap|Lernpfad]] · [[Visitor|Visitor →]]

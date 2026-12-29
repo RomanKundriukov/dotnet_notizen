@@ -1,19 +1,21 @@
 # Strategy
 
-[[Roadmap]] · Lektion 1 von 23 · Verhaltensmuster
+[[Übersicht]] · Verhaltensmuster
 
 > [!abstract] Einen Algorithmus austauschen
 > Ein Objekt delegiert eine Aufgabe an eine austauschbare Strategie. Der Aufrufer wählt die passende Variante.
 
-## Wer entscheidet, wie das Auto fährt?
+## Ausgangsproblem und Lösung
 
-Stell dir vor, Drive prüft bei jeder Fahrt, ob das Auto mit Benzin oder Strom fährt. Später kommt Wasserstoff hinzu. Sobald auch Anfahren und Beschleunigen dieselbe Unterscheidung brauchen, musst du mehrere Stellen gleichzeitig ändern.
+Die Methode Drive prüft bei jeder Fahrt, ob das Auto mit Benzin oder Strom fährt. Später kommt Wasserstoff hinzu. Sobald auch Anfahren und Beschleunigen dieselbe Unterscheidung brauchen, sind Änderungen an mehreren Stellen nötig.
 
-Trenne die Aufgabe „fahren“ von der Entscheidung „welchen Antrieb benutzen“. Das Auto kennt nur den Vertrag IMovement. Eine Klasse, die diesen Vertrag erfüllt, heißt hier Strategie. Du übergibst sie beim Erzeugen des Autos und kannst sie auch unabhängig vom Auto testen.
+Das Fahrverhalten wird in ein eigenes Objekt ausgelagert. Das Auto kennt nur den Vertrag IMovement. Eine Klasse, die diesen Vertrag erfüllt, heißt hier Strategie. Das Auto erhält sie im Konstruktor. Sie lässt sich unabhängig vom Auto testen.
 
-## Zum Ausprobieren
+## Austauschbare Berechnungen und Verfahren
 
-Welche Ausgabe erwartest du?
+Strategy eignet sich, wenn mehrere Verfahren dieselbe Aufgabe erfüllen und die Auswahl unabhängig vom restlichen Ablauf erfolgt. Der gemeinsame Vertrag legt Eingaben und Ergebnis fest. Eine neue Variante verändert dann nur die Implementierung und die Stelle der Auswahl.
+
+## Beispiel in C#
 
 ```csharp
 new Car(new Electric()).Drive();
@@ -34,30 +36,31 @@ class Car(IMovement motor)
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `Strom`
 >
 > `Benzin`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Der erste Aufrufer wählt Electric und übergibt das Objekt an Car.
 2. Drive ruft Move auf. Zur Laufzeit landet der Aufruf bei Electric, obwohl Car nur IMovement kennt.
 3. Beim zweiten Auto läuft dieselbe Methode Drive. Die andere Ausgabe entsteht ausschließlich durch das übergebene Objekt.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
+
+### Versandkosten
+
+Standardversand kostet 4 Euro, Expressversand 9 Euro und Abholung 0 Euro. Der Bestellprozess fragt die gewählte Strategie nach dem Betrag. Neue gewichtsabhängige Tarife lassen sich getrennt von der Bestellsumme testen.
+
+### Routenplanung
+
+Eine Strategie minimiert Fahrzeit, eine andere die Entfernung. Beide erhalten Start und Ziel und liefern eine Route. Die Kartenansicht kann das Ergebnis auf dieselbe Weise darstellen.
+
+## Grenzen und Besonderheiten
 
 Für eine einzelne Berechnung genügt häufig ein Func. Eine eigene Schnittstelle lohnt sich bei mehreren zusammengehörigen Operationen.
-
-## Mini-Aufgabe
-
-Ergänze einen Wasserstoffantrieb. Welche vorhandene Klasse musst du ändern?
-
-> [!success]- Lösung vergleichen
-> Keine. Implementiere IMovement in Hydrogen und erzeuge ein Auto mit new Car(new Hydrogen()). Die Auswahl findet dort statt, wo du das Auto zusammenstellst.
 
 ---
 
 **Verwandt** · [[State]] · [[Template Metdod|Template Method]]
-
-[[Roadmap|← Einstieg]] · [[Roadmap|Lernpfad]] · [[Template Metdod|Template Method →]]

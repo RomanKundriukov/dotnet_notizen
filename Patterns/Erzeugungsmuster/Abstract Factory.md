@@ -1,19 +1,21 @@
 # Abstract Factory
 
-[[Roadmap]] · Lektion 10 von 23 · Erzeugungsmuster
+[[Übersicht]] · Erzeugungsmuster
 
 > [!abstract] Zusammenpassende Produkte erzeugen
 > Eine Fabrik liefert mehrere Produkttypen einer Familie. Der Client kennt nur ihre Schnittstellen.
 
-## Wie bleiben mehrere Produkte miteinander kompatibel?
+## Ausgangsproblem und Lösung
 
 Beim Wechsel zum dunklen Design wird der Button dunkel, das Menü bleibt hell. Beide wurden an verschiedenen Stellen erzeugt. Eine einzige vergessene Änderung reicht für eine inkonsistente Oberfläche.
 
-Fasse die Erzeugung zusammengehöriger Produkte in einer Fabrik zusammen. Eine Produktfamilie ist hier die Menge aller Elemente eines Designs. Die Oberfläche bekommt genau eine Fabrik und bezieht daraus alle Elemente.
+Eine gemeinsame Fabrik erzeugt die zusammengehörigen Produkte. Eine Produktfamilie ist hier die Menge aller Elemente eines Designs. Die Oberfläche bekommt genau eine Fabrik und bezieht daraus alle Elemente.
 
-## Zum Ausprobieren
+## Konsistente Produktfamilien
 
-Welche Ausgabe erwartest du?
+Der Einsatz lohnt sich, wenn mehrere Produkte nur in bestimmten Kombinationen zusammenarbeiten. Die gemeinsame Fabrik bündelt die Auswahl des Anbieters. So kann beim Wechsel kein einzelner Erzeugungsaufruf im Anwendungscode übersehen werden.
+
+## Beispiel in C#
 
 ```csharp
 ITheme theme = new DarkTheme();
@@ -42,30 +44,31 @@ class DarkTheme : ITheme
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `Dunkler Button`
 >
 > `Dunkles Menü`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Beim Start fällt die Wahl auf DarkTheme. Diese Entscheidung trifft der Client nur einmal.
 2. Die erste Fabrikmethode liefert den passenden Button, die zweite das passende Menü.
 3. Der Client arbeitet mit IButton und IMenu. Eine helle Fabrik könnte beide Produkte gemeinsam austauschen.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
 
-Eine neue Designfamilie braucht nur eine weitere Fabrik. Ein neuer Produkttyp wie Tooltip betrifft dagegen jede Fabrik.
+### Datenbankzugriff
 
-## Mini-Aufgabe
+Eine Anwendung benötigt Verbindung und Befehl für denselben Datenbankanbieter. Eine passende Provider-Fabrik erzeugt beide. Ein Wechsel des Providers kann trotzdem Anpassungen an der SQL-Syntax erfordern.
 
-Was ist aufwendiger, ein helles Design oder ein neuer Produkttyp Checkbox?
+### Dokumentausgabe
 
-> [!success]- Lösung vergleichen
-> Ein helles Design ergänzt eine Fabrik samt Produkten. Eine Checkbox erweitert zusätzlich den Vertrag ITheme und damit jede vorhandene Fabrik. Die korrekte Zusammenstellung innerhalb jeder Fabrik solltest du testen.
+Ein Bericht verwendet Kopfzeile, Tabelle und Fußzeile. Eine HTML-Fabrik liefert HTML-Bausteine, eine PDF-Fabrik die passenden PDF-Elemente. Der Aufbau des Berichts bleibt gleich.
+
+## Grenzen und Besonderheiten
+
+Eine neue Designfamilie benötigt eine weitere Fabrik und die passenden Produkte. Ein neuer Produkttyp wie Tooltip betrifft dagegen jede Fabrik.
 
 ---
 
 **Verwandt** · [[Factory Method]] · [[Builder]]
-
-[[Factory Method|← Factory Method]] · [[Roadmap|Lernpfad]] · [[Prototype|Prototype →]]

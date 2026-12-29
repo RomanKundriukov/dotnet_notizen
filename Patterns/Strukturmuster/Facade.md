@@ -1,19 +1,21 @@
 # Facade
 
-[[Roadmap]] · Lektion 7 von 23 · Strukturmuster
+[[Übersicht]] · Strukturmuster
 
 > [!abstract] Ein Subsystem einfacher bedienen
 > Eine Fassade bündelt mehrere technische Aufrufe hinter einer fachlich benannten Methode.
 
-## Wie startest du ein Programm mit einem einzigen Aufruf?
+## Ausgangsproblem und Lösung
 
 Menü, Tastenkürzel und Werkzeugleiste sollen alle denselben Start auslösen. Wenn jede Stelle selbst speichert, kompiliert und startet, kann eine davon trotz Compilerfehler eine alte Version ausführen.
 
 Eine Fassade bündelt einen häufigen Anwendungsfall hinter einer einfachen Methode. Intern kennt sie die Reihenfolge und die beteiligten Dienste. Die Oberfläche muss nur Run aufrufen.
 
-## Zum Ausprobieren
+## Einheitlicher Einstieg in ein Subsystem
 
-Welche Ausgabe erwartest du?
+Die Fassade hilft, wenn mehrere Aufrufer dieselbe technische Reihenfolge kennen müssen. Sie stellt einen fachlichen Vorgang bereit und kann Fehler der beteiligten Dienste in ein verständliches Ergebnis übersetzen.
+
+## Beispiel in C#
 
 ```csharp
 var ide = new Ide(new Editor(), new Compiler(), new Runtime());
@@ -33,30 +35,31 @@ class Ide(Editor editor, Compiler compiler, Runtime runtime)
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `Gespeichert`
 >
 > `Build fehlgeschlagen`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Run weist den Editor an, den aktuellen Stand zu speichern.
 2. Der simulierte Compiler liefert false. Die Fassade wertet das Ergebnis zentral aus.
 3. Start wird übersprungen. Jeder Aufrufer von Run bekommt automatisch denselben Schutz.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
 
-Halte die Fassade auf typische Abläufe begrenzt. Spezielle Funktionen können direkt über das Subsystem erreichbar bleiben.
+### Videokonvertierung
 
-## Mini-Aufgabe
+Die Fassade liest das Eingabeformat, wählt einen Decoder, wandelt die Bilder um und schreibt das Zielformat. Eine Oberfläche übergibt nur Quelle und Ziel. Details der Codecauswahl bleiben im Subsystem.
 
-Ändere Build auf true. Braucht die Werkzeugleiste jetzt einen weiteren Aufruf?
+### Bestellabschluss
 
-> [!success]- Lösung vergleichen
-> Nein. Nach Gespeichert erscheint Gestartet. Die Werkzeugleiste kennt weiterhin nur Run. Ein Adapter würde dagegen die Schnittstelle eines vorhandenen Dienstes an einen erwarteten Vertrag anpassen.
+Eine Methode prüft den Bestand, reserviert Artikel und startet die Zahlung. Bei einem Zahlungsfehler muss sie die Reservierung gezielt freigeben. Die Fassade allein garantiert keine automatische Rückabwicklung.
+
+## Grenzen und Besonderheiten
+
+Eine übersichtliche Fassade beschränkt sich auf typische Abläufe. Spezielle Funktionen können direkt über das Subsystem erreichbar bleiben.
 
 ---
 
 **Verwandt** · [[Adapter]] · [[Mediator]]
-
-[[Proxy|← Proxy]] · [[Roadmap|Lernpfad]] · [[Builder|Builder →]]

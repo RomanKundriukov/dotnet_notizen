@@ -1,19 +1,21 @@
 # Flyweight
 
-[[Roadmap]] · Lektion 23 von 23 · Strukturmuster
+[[Übersicht]] · Strukturmuster
 
 > [!abstract] Gemeinsame Daten nur einmal speichern
 > Viele Objekte teilen unveränderliche Daten. Individuelle Werte bleiben außerhalb des gemeinsamen Objekts.
 
-## Welche Daten müssen wirklich pro Haus gespeichert werden?
+## Ausgangsproblem und Lösung
 
 Eine Stadtkarte zeigt sehr viele Häuser desselben Typs. Wenn jedes Haus seine eigene Kopie eines großen Modells hält, wächst der Speicherbedarf mit jeder weiteren Platzierung.
 
-Trenne gemeinsame Daten von individuellen Daten. Zum Haustyp gehören etwa Modell und Textur. Zur einzelnen Platzierung gehören die Koordinaten. Eine Fabrik sucht zuerst nach einem vorhandenen Typ und erzeugt ihn nur beim ersten Bedarf.
+Das Modell trennt gemeinsam genutzte von individuellen Daten. Zum Haustyp gehören etwa Modell und Textur. Zur einzelnen Platzierung gehören die Koordinaten. Eine Fabrik sucht zuerst nach einem vorhandenen Typ und erzeugt ihn nur beim ersten Bedarf.
 
-## Zum Ausprobieren
+## Gemeinsame und individuelle Daten
 
-Welche Ausgabe erwartest du?
+Das Muster lohnt sich bei sehr vielen Objekten mit wenigen unterschiedlichen, speicherintensiven Bestandteilen. Die gemeinsam nutzbaren Daten heißen intrinsischer Zustand. Der jeweilige Aufruf liefert den extrinsischen Zustand, etwa die Position.
+
+## Beispiel in C#
 
 ```csharp
 var types = new Dictionary<string, HouseType>();
@@ -36,32 +38,33 @@ record HouseType(string Model)
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `True`
 >
 > `Villa bei 2`
 >
 > `Villa bei 8`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Beim ersten Abruf fehlt Villa im Wörterbuch. Die Fabrik erzeugt den Typ und speichert ihn unter diesem Schlüssel.
 2. Der zweite Abruf findet genau dasselbe Objekt. True bestätigt die gemeinsame Identität.
 3. Die Position kommt erst beim Zeichnen hinzu. So kann dasselbe Modell an zwei Stellen erscheinen, ohne seine Daten zu ändern.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
 
-Der Schlüssel muss alle gemeinsamen Merkmale abdecken. Miss die Speicherersparnis, denn auch der Cache belegt Platz.
+### Textdarstellung
 
-## Mini-Aufgabe
+Tausende Buchstaben können dieselbe vorberechnete Zeichenform verwenden. Schriftart, Größe und Zeichen bestimmen den Schlüssel. Die Position auf der Seite bleibt pro Vorkommen individuell.
 
-Ein Haus erhält ein rotes Dach. Darfst du die Farbe am gemeinsam genutzten Typ ändern?
+### Waldsimulation
 
-> [!success]- Lösung vergleichen
-> Sonst würden alle Nutzer dieses Typs die Änderung sehen. Übergib die Farbe separat oder nutze einen eigenen unveränderlichen Typ mit Modell und Farbe als Schlüssel.
+Für 10.000 Bäume aus drei Arten genügen bei identischer Geometrie drei Modelle und 10.000 Platzierungen. Werden die Modelle ohnehin bereits gemeinsam genutzt, bringt eine weitere Fabrik kaum Ersparnis.
+
+## Grenzen und Besonderheiten
+
+Der Schlüssel muss alle gemeinsamen Merkmale abdecken. Eine Messung zeigt die tatsächliche Ersparnis, denn auch der Cache belegt Platz.
 
 ---
 
 **Verwandt** · [[Singleton]] · [[Prototype]]
-
-[[Bridge|← Bridge]] · [[Roadmap|Lernpfad]] · [[Roadmap#Abschlussprojekt|Abschlussprojekt →]]

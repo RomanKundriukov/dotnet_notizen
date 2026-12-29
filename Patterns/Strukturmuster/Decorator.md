@@ -1,19 +1,21 @@
 # Decorator
 
-[[Roadmap]] · Lektion 5 von 23 · Strukturmuster
+[[Übersicht]] · Strukturmuster
 
 > [!abstract] Verhalten in Schichten ergänzen
 > Ein Decorator umschließt ein Objekt derselben Schnittstelle und ergänzt einen Aufruf vor oder nach der Weiterleitung.
 
-## Wie kombinierst du Extras ohne eine Klasse pro Kombination?
+## Ausgangsproblem und Lösung
 
-Eine Pizzeria bietet Käse und Oliven an. Mit einer eigenen Klasse für jede Kombination brauchst du bereits PizzaMitKäse, PizzaMitOliven und PizzaMitBeidem. Doppelter Käse bringt weitere Varianten.
+Eine Pizzeria bietet Käse und Oliven an. Mit einer eigenen Klasse für jede Kombination entstehen bereits die Klassen PizzaMitKäse, PizzaMitOliven und PizzaMitBeidem. Doppelter Käse bringt weitere Varianten.
 
-Eine Zutat umschließt eine beliebige Pizza und ist selbst wieder als Pizza verwendbar. Das funktioniert, weil Grundpizza und Zutaten denselben Vertrag IPizza erfüllen. Du kannst deshalb mehrere Zutaten ineinanderstecken.
+Eine Zutat umschließt eine beliebige Pizza und ist selbst wieder als Pizza verwendbar. Das funktioniert, weil Grundpizza und Zutaten denselben Vertrag IPizza erfüllen. Mehrere Zutaten lassen sich dadurch kombinieren.
 
-## Zum Ausprobieren
+## Kombinierbare Erweiterungen
 
-Welche Ausgabe erwartest du?
+Dekoratoren eignen sich für optionale Funktionen, die bei verschiedenen Objekten in unterschiedlichen Kombinationen vorkommen. Jede Schicht benötigt nur den gemeinsamen Vertrag. Die Reihenfolge entscheidet, welche Daten jede Schicht zu sehen bekommt.
+
+## Beispiel in C#
 
 ```csharp
 IPizza pizza = new Cheese(new Cheese(new Margherita()));
@@ -30,28 +32,29 @@ class Cheese(IPizza inner) : IPizza
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `10`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Die äußere Käseschicht fragt die innere nach ihrem Preis. Auch die innere Schicht muss zuerst weiterfragen.
 2. Die Grundpizza liefert 6. Erst jetzt kann die innere Schicht 2 addieren und 8 zurückgeben.
 3. Die äußere Schicht addiert weitere 2. Der Kunde sieht nur den Gesamtpreis 10.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
+
+### Datenströme
+
+Ein GZipStream komprimiert Daten und schreibt sie in einen darunterliegenden FileStream. Derselbe Kompressionsschritt funktioniert mit einem MemoryStream. Das Ziel bleibt austauschbar.
+
+### Preiskalkulation
+
+Bei 6 Euro Grundpreis, 2 Euro Belag und 50 Prozent Rabatt ergeben sich 4 Euro, wenn der Rabatt auch den Belag umfasst. Gilt er nur für die Grundpizza, entstehen 5 Euro. Die Verschachtelung bildet die Geschäftsregel ab.
+
+## Grenzen und Besonderheiten
 
 Die Reihenfolge kann das Ergebnis ändern. Ein Rabatt vor dem Aufpreis ergibt einen anderen Preis als ein Rabatt auf die gesamte Pizza.
-
-## Mini-Aufgabe
-
-Ein Rabatt halbiert den Preis. Was kosten Rabatt(Käse(Pizza)) und Käse(Rabatt(Pizza))?
-
-> [!success]- Lösung vergleichen
-> Im ersten Fall halbierst du 8 und zahlst 4. Im zweiten halbierst du 6 und addierst danach 2. Du zahlst 5. Die Reihenfolge gehört also zur Fachregel.
 
 ---
 
 **Verwandt** · [[Proxy]] · [[Adapter]]
-
-[[Adapter|← Adapter]] · [[Roadmap|Lernpfad]] · [[Proxy|Proxy →]]

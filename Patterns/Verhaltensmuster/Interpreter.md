@@ -1,19 +1,21 @@
 # Interpreter
 
-[[Roadmap]] · Lektion 21 von 23 · Verhaltensmuster
+[[Übersicht]] · Verhaltensmuster
 
 > [!abstract] Kleine Regelsprachen auswerten
 > Jede Grammatikregel hat eine passende Ausdrucksform. Zusammengesetzte Ausdrücke werten ihre Teilbäume im selben Kontext aus.
 
-## Wie wertest du eine gespeicherte Formel mehrfach aus?
+## Ausgangsproblem und Lösung
 
 Eine Regel wie x + 3 soll heute mit x gleich 4 und morgen mit x gleich 10 gelten. Bei vielen frei kombinierbaren Regeln wäre eine eigene Methode pro Formel umständlich.
 
-Stelle die Formel als Baum dar. Zahlen und Variablen sind die Blätter. Ein Plusknoten verbindet zwei Ausdrücke. Jeder Knoten versteht dieselbe Anfrage Eval und erhält die aktuellen Variablenwerte als Kontext.
+Ein Baum bildet die Formel ab. Zahlen und Variablen sind die Blätter. Ein Plusknoten verbindet zwei Ausdrücke. Jeder Knoten versteht dieselbe Anfrage Eval und erhält die aktuellen Variablenwerte als Kontext.
 
-## Zum Ausprobieren
+## Regeln als auswertbare Ausdrücke
 
-Welche Ausgabe erwartest du?
+Ein Interpreter eignet sich für eine kleine Sprache mit wenigen, klar definierten Bausteinen. Die Grammatik legt fest, welche Kombinationen erlaubt sind. Der Ausdrucksbaum speichert eine konkrete Regel, die sich mit wechselnden Eingaben erneut auswerten lässt.
+
+## Beispiel in C#
 
 ```csharp
 IExpr formula = new Add(new Variable(), new Number(3));
@@ -35,30 +37,31 @@ record Add(IExpr Left, IExpr Right) : IExpr
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `7`
 >
 > `13`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Der Code baut den Baum einmal direkt auf. Ein Parser wäre nötig, wenn die Eingabe als Text vorläge.
 2. Bei Eval(4) fragt Add beide Kinder. Variable liefert 4, Number liefert unabhängig von x immer 3.
 3. Bei Eval(10) bleibt der Baum gleich. Nur der Kontext ändert sich, daher ergibt sich 13.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
+
+### Produktfilter
+
+Die Regel „Preis unter 50 UND auf Lager“ besteht aus zwei Vergleichen und einem UND-Knoten. Ein Produkt für 40 Euro ohne Bestand erfüllt nur den ersten Vergleich. Das Gesamtergebnis ist falsch.
+
+### Rabattregeln
+
+Eine Regel kombiniert Stammkundenstatus und Mindestbestellwert. Ein ODER-Knoten kann zusätzlich einen gültigen Gutschein akzeptieren. Für eine einzige feste Bedingung ist ein gewöhnlicher boolescher Ausdruck leichter zu lesen.
+
+## Grenzen und Besonderheiten
 
 Das Einlesen von Text in den Ausdrucksbaum ist ein eigener Schritt. Bei umfangreicher Grammatik wächst die Zahl der Knotentypen schnell.
-
-## Mini-Aufgabe
-
-Wie stellst du x + 3 + 2 dar, ohne eine weitere Klasse einzuführen?
-
-> [!success]- Lösung vergleichen
-> Verwende new Add(formula, new Number(2)). Der bestehende Baum wird selbst zum linken Kind. Bei x gleich 4 ergibt das 9.
 
 ---
 
 **Verwandt** · [[Composite]] · [[Visitor]]
-
-[[Visitor|← Visitor]] · [[Roadmap|Lernpfad]] · [[Bridge|Bridge →]]

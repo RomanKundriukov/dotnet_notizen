@@ -1,19 +1,21 @@
 # Bridge
 
-[[Roadmap]] · Lektion 22 von 23 · Strukturmuster
+[[Übersicht]] · Strukturmuster
 
 > [!abstract] Zwei Varianten unabhängig kombinieren
 > Eine Abstraktion delegiert Arbeit an eine austauschbare Implementierung. Beide Seiten lassen sich separat erweitern.
 
-## Wie vermeidest du eine Klasse pro Kombination?
+## Ausgangsproblem und Lösung
 
 Ein Grafikprogramm kennt Kreise und Quadrate sowie SVG- und Rasterausgabe. Mit Klassen wie SvgCircle und RasterCircle ergeben zwei Formen und zwei Ausgaben bereits vier Kombinationen. Eine dritte Ausgabe betrifft jede Form.
 
-Trenne die fachliche Seite, also die Form, von der technischen Seite, dem Zeichnen. Eine Form hält eine Referenz auf einen Renderer. Diese Verbindung ist die Brücke. Im Beispiel nutzen die Formen gemeinsame Zeichenbefehle für Linien.
+Die Form beschreibt die Geometrie. Ein Renderer übernimmt die technische Ausgabe. Eine Form hält eine Referenz auf einen Renderer. Diese Verbindung ist die Brücke. Im Beispiel nutzen die Formen gemeinsame Zeichenbefehle für Linien.
 
-## Zum Ausprobieren
+## Unabhängige Erweiterung zweier Dimensionen
 
-Welche Ausgabe erwartest du?
+Die Bridge lohnt sich, wenn zwei Varianten unabhängig voneinander wachsen. Bei drei Formen und vier Ausgabeverfahren gibt es zwölf Kombinationen. Solange gemeinsame Zeichenoperationen ausreichen, genügen drei Formklassen und vier Renderer für diese Varianten.
+
+## Beispiel in C#
 
 ```csharp
 new Cross(new Svg()).Draw();
@@ -43,7 +45,7 @@ class Cross(IRenderer renderer) : Shape(renderer)
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `SVG horizontal`
 >
 > `SVG vertikal`
@@ -52,25 +54,26 @@ class Cross(IRenderer renderer) : Shape(renderer)
 >
 > `Pixel vertikal`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Cross legt fest, welche zwei Linien ein Kreuz bilden. Die Richtung gehört zur Form.
 2. Shape leitet beide Linien an den gewählten Renderer weiter. Hier simuliert die Ausgabe das Zeichnen.
 3. Beim zweiten Kreuz bleibt die Geometrie gleich. Der Raster-Renderer setzt dieselben Befehle anders um.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
+
+### Fernbedienungen
+
+Eine einfache und eine erweiterte Fernbedienung bedienen Fernseher und Radios über einen gemeinsamen Gerätevertrag. Eine neue Fernbedienung kann die Lautstärke schrittweise ändern, ohne die Geräteklassen zu erweitern.
+
+### Berichte
+
+Eine Kurzfassung und ein Detailbericht legen jeweils den Inhalt fest. Die Ausgabe als HTML oder Text übernimmt ein separates Objekt. Ein drittes Format steht beiden Berichtsarten zur Verfügung, sofern es alle benötigten Operationen unterstützt.
+
+## Grenzen und Besonderheiten
 
 Die zusätzliche Ebene lohnt sich, wenn beide Dimensionen tatsächlich variieren. Für einen einzelnen austauschbaren Algorithmus genügt oft Strategy.
-
-## Mini-Aufgabe
-
-Du brauchst ein Minuszeichen in beiden Ausgabeformaten. Wie viele zusätzliche Klassen brauchst du?
-
-> [!success]- Lösung vergleichen
-> Eine neue Form, die nur Line("horizontal") aufruft. Beide Renderer verstehen diesen Befehl bereits. Für eine einzige Form mit austauschbarem Verfahren reicht häufig Strategy.
 
 ---
 
 **Verwandt** · [[Strategy]] · [[Adapter]]
-
-[[Interpreter|← Interpreter]] · [[Roadmap|Lernpfad]] · [[Flyweight|Flyweight →]]

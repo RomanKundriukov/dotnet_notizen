@@ -1,7 +1,17 @@
 # Softwareentwicklung mit C#
 
-> [!tip] Hier anfangen
-> [[Roadmap|Lernpfad mit 23 Lektionen und Abschlussprojekt]] · [[Strategy|Zur ersten Lektion]]
+Die Sammlung verbindet C#-Sprachmittel, Entwurfsprinzipien und Architektur. Ein Entwurfsmuster beschreibt eine wiederkehrende Lösung mit bestimmten Voraussetzungen und Kosten. Entwurfsprinzipien helfen, die Eigenschaften einer konkreten Lösung zu beurteilen.
+
+## Orientierung nach Problem
+
+| Situation | Passende Ansätze |
+| --- | --- |
+| Ein Fremdsystem erwartet ein anderes Format. | [[Adapter]] übersetzt Aufrufe. [[Facade]] bündelt mehrere Arbeitsschritte. |
+| Dieselbe Aktion soll unterschiedlich ablaufen. | [[Strategy]] für frei wählbare Verfahren, [[State]] für zustandsabhängige Reaktionen. |
+| Änderungen sollen rückgängig gemacht werden. | [[Command]] hält die Aktion fest, [[Memento]] sichert den Zustand. |
+| Mehrere Komponenten reagieren auf Änderungen. | [[Observer]] verteilt Ereignisse, [[Mediator]] koordiniert gemeinsame Regeln. |
+| Ein Objekt ist aufwendig zu erzeugen. | [[Builder]] organisiert einzelne Schritte, [[Prototype]] übernimmt eine vorhandene Konfiguration. |
+| Fachregeln hängen direkt an einer Datenbank. | [[Dependency-Inversion-Prinzip]] und [[Onion-Architektur]] beschreiben die Trennung. |
 
 [[Beschreibung|SOLID im Überblick]] · [[Onion-Architektur]] · [[Abstrakte Klassen vs. Interfaces in Csharp|Abstrakte Klassen vs. Interfaces in C#]]
 

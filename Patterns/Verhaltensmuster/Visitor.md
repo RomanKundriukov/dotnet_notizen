@@ -1,19 +1,21 @@
 # Visitor
 
-[[Roadmap]] · Lektion 20 von 23 · Verhaltensmuster
+[[Übersicht]] · Verhaltensmuster
 
 > [!abstract] Neue Operationen für stabile Typen ergänzen
 > Jeder Elementtyp ruft in Accept die für ihn passende Visit-Überladung auf. So bestimmen Element und Besucher gemeinsam das Verhalten.
 
-## Wie ergänzt du neue Auswertungen für verschiedene Typen?
+## Ausgangsproblem und Lösung
 
 Eine Kundenliste enthält Personen und Firmen. Für Export, Statistik und Prüfung braucht jeder Typ andere Regeln. Wenn alle Operationen in den Kundentypen landen, wachsen die Klassen mit jedem neuen Bericht.
 
 Ein Besucher bündelt eine Operation für alle Kundentypen. Jedes Element nimmt ihn über Accept entgegen und ruft dort Visit(this) auf. Der Umweg ist wichtig, weil der Compiler innerhalb von Person genau weiß, dass this eine Person ist.
 
-## Zum Ausprobieren
+## Neue Auswertungen für bekannte Elementtypen
 
-Welche Ausgabe erwartest du?
+Visitor eignet sich für eine stabile Gruppe unterschiedlicher Typen, auf die immer wieder neue Operationen angewendet werden. Alle Regeln einer Operation bleiben in einer Klasse zusammen. Die Reihenfolge des Durchlaufs ist davon unabhängig.
+
+## Beispiel in C#
 
 ```csharp
 ICustomer[] customers = [new Person(), new Company()];
@@ -41,30 +43,31 @@ class Export : IVisitor
 }
 ```
 
-> [!example]- Ausgabe anzeigen
+> [!example] Ausgabe
 > `Name`
 >
 > `Firma`
 
-## Schritt für Schritt
+## Ablauf im Beispiel
 
 1. Die Schleife kennt nur ICustomer. Zur Laufzeit landet der erste Accept-Aufruf bei Person.
 2. Innerhalb von Person wählt der Compiler die Überladung Visit(Person). Der konkrete Besucher Export führt sie aus.
 3. Bei Company führt derselbe Weg zu Visit(Company). Dieses Zusammenspiel zweier Objekte heißt Double Dispatch.
 
-## Worauf es ankommt
+## Weitere Einsatzsituationen
+
+### Quellcodeanalyse
+
+Ein Syntaxbaum enthält Variablen, Aufrufe und Bedingungen. Ein Besucher sammelt verwendete Namen, ein anderer berechnet die Verschachtelungstiefe. Beide arbeiten auf denselben Knoten.
+
+### Versandberechnung
+
+Pakete werden nach Gewicht und Sperrgut nach Abmessungen bewertet. Ein Preisbesucher bündelt beide Regeln. Ein weiterer Besucher erzeugt Versandetiketten. Ändern sich die Paketarten laufend, wächst der Pflegeaufwand aller Besucher.
+
+## Grenzen und Besonderheiten
 
 Neue Operationen brauchen nur einen weiteren Besucher. Ein neuer Elementtyp erfordert dagegen eine zusätzliche Visit-Methode in allen Besuchern.
-
-## Mini-Aufgabe
-
-Warum funktioniert export.Visit(customer) direkt in der Schleife hier nicht?
-
-> [!success]- Lösung vergleichen
-> Der statische Typ von customer ist ICustomer. Dafür gibt es keine Visit-Überladung. Accept verlagert die Auswahl an den Ort, an dem der konkrete Elementtyp bekannt ist.
 
 ---
 
 **Verwandt** · [[Composite]] · [[Iterator]]
-
-[[Iterator|← Iterator]] · [[Roadmap|Lernpfad]] · [[Interpreter|Interpreter →]]
