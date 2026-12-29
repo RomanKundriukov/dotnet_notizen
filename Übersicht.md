@@ -1,6 +1,12 @@
-# Softwareentwicklung mit C#
+# Softwareentwicklung und Algorithmen
 
-Die Sammlung verbindet C#-Sprachmittel, Entwurfsprinzipien und Architektur. Ein Entwurfsmuster beschreibt eine wiederkehrende Lösung mit bestimmten Voraussetzungen und Kosten. Entwurfsprinzipien helfen, die Eigenschaften einer konkreten Lösung zu beurteilen.
+## Algorithmen
+
+- [[Binare Search|Binäre Suche (Binary Search)]] · Einen Wert in einer sortierten Liste finden, mit Python-Beispiel und Ablauf für Treffer und Fehlschlag.
+
+## Softwareentwurf mit C#
+
+Ein Entwurfsmuster beschreibt eine wiederkehrende Lösung mit bestimmten Voraussetzungen und Kosten. Entwurfsprinzipien helfen, die Eigenschaften einer konkreten Lösung zu beurteilen.
 
 ## Orientierung nach Problem
 
