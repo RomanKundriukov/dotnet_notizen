@@ -1,22 +1,28 @@
-# SOLID-Prinzipien
+# SOLID
 
-Der Begriff **SOLID** ist ein Akronym für eine Reihe von Prinzipien zur Gestaltung von Programmcode und zum Aufbau flexibler und anpassbarer Software.
+[[Übersicht]] · Entwurfsprinzipien
 
-Der Begriff wurde von dem bekannten amerikanischen Softwareentwickler **Robert C. Martin** geprägt, der auch als **Uncle Bob** bekannt ist.
+Welches Problem tritt im Code auf? Die fünf Prinzipien helfen dir, die Ursache einzugrenzen.
 
-Das Akronym setzt sich aus den Anfangsbuchstaben der fünf SOLID-Prinzipien zusammen:
+### S · [[Prinzip der einzigen Verantwortlichkeit|Single Responsibility]]
 
-- **S** — Single Responsibility Principle — Prinzip der einzigen Verantwortlichkeit
-    
-- **O** — Open/Closed Principle — Open-Closed-Prinzip
-    
-- **L** — Liskov Substitution Principle — Liskovsches Substitutionsprinzip
-    
-- **I** — Interface Segregation Principle — Prinzip der Schnittstellentrennung
-    
-- **D** — Dependency Inversion Principle — Prinzip der Abhängigkeitsumkehr
-    
+Ändert sich dieselbe Klasse wegen fachlich unabhängiger Anforderungen?
 
-> [!NOTE]  
-> SOLID-Prinzipien sind keine Design Patterns und auch keine starren Regeln, die bei jeder Entwicklung zwingend angewendet werden müssen.  
-> Ihre Anwendung kann jedoch den Code verbessern und spätere Änderungen sowie die Wartung vereinfachen.
+### O · [[Open-Closed-Prinzip|Open/Closed]]
+
+Musst du für jede neue Variante mehrere bestehende Fallunterscheidungen ändern?
+
+### L · [[Liskovsches Substitutionsprinzip|Liskov Substitution]]
+
+Scheitert ein Test des Basistyps, sobald du einen Untertyp einsetzt?
+
+### I · [[Interface-Segregation-Prinzip|Interface Segregation]]
+
+Müssen Implementierungen Methoden anbieten, die sie nie sinnvoll ausführen können?
+
+### D · [[Dependency-Inversion-Prinzip|Dependency Inversion]]
+
+Kennt die Fachlogik konkrete Datenbank- oder Ausgabeklassen?
+
+> [!tip] Anwendung
+> Beginne mit einer konkreten Änderung, die heute schwierig ist. Prüfe danach, ob der nächste vergleichbare Fall einfacher wird.
