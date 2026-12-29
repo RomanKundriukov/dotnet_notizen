@@ -1,5 +1,8 @@
 # Softwareentwicklung mit C#
 
+> [!tip] Hier anfangen
+> [[Roadmap|Lernpfad mit 23 Lektionen und Abschlussprojekt]] · [[Strategy|Zur ersten Lektion]]
+
 [[Beschreibung|SOLID im Überblick]] · [[Onion-Architektur]] · [[Abstrakte Klassen vs. Interfaces in Csharp|Abstrakte Klassen vs. Interfaces in C#]]
 
 ## Entwurfsmuster
